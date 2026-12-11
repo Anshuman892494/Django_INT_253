@@ -94,6 +94,12 @@ urlpatterns = [
     path('enroll/', views.course_enrollment_view, name='course_enrollment'),
 
 
+# ======================================================================== Cookies
+
+    path('cookie/', views.set_user_cookie),
+    path('read_cookie/', views.read_user_cookie),  
+    path('delete_cookie/', views.delete_cookie),    
+
 
 
 

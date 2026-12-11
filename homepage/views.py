@@ -370,3 +370,26 @@ def course_enrollment_view(request):
 
     return render(request, "course_enrollment.html", {"form": form, "submitted": False})
 
+
+# Cookies
+
+from django.http import HttpResponse
+
+def set_user_cookie(request):
+    response = HttpResponse("Cookie has been set!")
+    # Syntax: response.set_cookie(key, value, max_age=seconds)
+    response.set_cookie('username', 'Anshuman', max_age=3600)  
+    return response
+
+def read_user_cookie(request):
+    username = request.COOKIES.get('username')
+    if username:
+        return HttpResponse(f"Hello {username}")
+    else:
+        return HttpResponse("No cookie found")
+
+def delete_cookie(request):
+    response = HttpResponse("Cookie has been deleted!")
+    response.delete_cookie('username')
+    return response
+    
