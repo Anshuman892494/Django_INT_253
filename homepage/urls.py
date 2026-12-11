@@ -100,6 +100,12 @@ urlpatterns = [
     path('read_cookie/', views.read_user_cookie),  
     path('delete_cookie/', views.delete_cookie),    
 
+# ======================================================================== Session 
+
+    path('session/', views.set_session_view),
+    path('read_session/', views.read_session_view),
+    path('delete_session/', views.delete_session_view),
+    path('clear_session/', views.clear_session_view)
 
 
 

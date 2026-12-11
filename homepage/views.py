@@ -3,7 +3,7 @@ from decimal import Context
 from django.shortcuts import render
 
 # # Create your views here.
-from django.http import HttpResponse
+from django.http import HttpResponse, response
 
 def home(request):
     return HttpResponse("<h1>Hey Anshu!</h1>")
@@ -371,7 +371,7 @@ def course_enrollment_view(request):
     return render(request, "course_enrollment.html", {"form": form, "submitted": False})
 
 
-# Cookies
+# Cookies=============================================================================================
 
 from django.http import HttpResponse
 
@@ -393,3 +393,21 @@ def delete_cookie(request):
     response.delete_cookie('username')
     return response
     
+
+# =============================================================================================Sesion 
+
+def set_session_view(request):
+    request.session["username"] = "Anshuman"
+    return HttpResponse("Session has been created")
+
+def read_session_view(request):
+    username = request.session.get("username", "Guest")
+    return HttpResponse(f"Welcome, {username}")
+
+def delete_session_view(request):
+    request.session.pop("username", None)
+    return HttpResponse("Session Data is deleted")
+
+def clear_session_view(request):
+    request.session.flush()
+    return HttpResponse("All session data cleared")
